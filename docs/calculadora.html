@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora: impostos ao comprar casa em Cabo Verde (2026) | Crioula Digital</title>
+<meta name="description" content="Calcule em segundos o ITI (na compra) e o IPI (anual) de uma casa ou terreno em Cabo Verde, com as regras de 2026.">
+<style>
+:root{--blue:#003893;--deep:#00255f;--yel:#f7d116;--red:#cf2027;--soft:#eef3fb}
+*{box-sizing:border-box}
+body{margin:0;background:#fff;color:#0b1d3a;font:17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--blue);color:#fff;padding:30px 20px 26px;border-bottom:8px solid var(--red)}
+.w{max-width:720px;margin:0 auto;padding:0 20px}header .w{padding:0}
+.brand{font-weight:800;letter-spacing:.08em;font-size:14px;text-decoration:none;color:#fff}
+h1{font-size:clamp(28px,6vw,40px);line-height:1.1;margin:16px 0 6px}
+h1 span{color:var(--yel)}
+.card{border:2px solid var(--blue);border-radius:12px;padding:18px;margin:22px 0;background:var(--soft)}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input,select{width:100%;font:inherit;padding:12px;border:1px solid #9fb3d9;border-radius:8px;background:#fff;min-height:48px}
+.row{display:grid;grid-template-columns:2fr 1fr;gap:10px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.box{background:#fff;border-radius:10px;padding:14px;border:1px solid #c9d6ee}
+.box b{display:block;font-size:26px;color:var(--blue)}
+.box small{color:#40506b}
+.btn{display:inline-block;padding:13px 20px;border-radius:10px;font-weight:800;text-decoration:none;background:var(--yel);color:#0b1d3a;margin:6px 8px 0 0}
+.btn.b{background:var(--blue);color:#fff}
+.small{font-size:14px;color:#40506b;font-style:italic}
+footer{margin-top:36px;padding:22px 0;background:var(--deep);color:#fff;font-size:14px}footer a{color:var(--yel)}
+@media(max-width:520px){.res{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<a class="brand" href="/">CRIOULA DIGITAL</a>
+<h1>Quanto pago de impostos ao comprar casa em <span>Cabo Verde?</span></h1>
+<p style="margin:0">Regras de 2026: ITI na compra e IPI todos os anos.</p>
+</div></header>
+<main class="w">
+<div class="card">
+<div class="row">
+<div><label for="v">Preço do imóvel</label><input id="v" type="number" min="0" step="100" value="50000" inputmode="decimal"></div>
+<div><label for="m">Moeda</label><select id="m"><option value="EUR">€</option><option value="CVE">CVE</option></select></div>
+</div>
+<label for="t">Tipo de imóvel</label>
+<select id="t"><option value="0.001">Casa ou apartamento</option><option value="0.0015">Terreno</option></select>
+<label for="p">Comprador ou vendedor num paraíso fiscal (regime fiscal privilegiado)?</label>
+<select id="p"><option value="0.01">Não</option><option value="0.03">Sim</option></select>
+<div class="res">
+<div class="box"><small>ITI, pago uma vez na compra</small><b id="iti">—</b><small id="iti2"></small></div>
+<div class="box"><small>IPI, por ano</small><b id="ipi">—</b><small id="ipi2"></small></div>
+</div>
+</div>
+<p><b>Atenção:</b> isto é uma estimativa. O imposto é calculado sobre o valor que as Finanças fixam para o imóvel, que pode ser diferente do preço. Prédios em ruína ou com fachada por acabar pagam IPI agravado. Conte também com escritura, registo e advogado.</p>
+<p><a class="btn" href="/guia.html">Ler o guia completo (grátis)</a><a class="btn b" href="https://m.me/criouladigital">Quero um plano para o meu caso</a></p>
+<p class="small">Taxas segundo as Leis n.º 54/X/2025 e 55/X/2025, em vigor desde 1 de janeiro de 2026. 1 € = 110,265 CVE (câmbio fixo). Não é aconselhamento jurídico nem fiscal; confirme sempre com as Finanças ou um advogado em Cabo Verde.</p>
+</main>
+<footer><div class="w">© 2026 Crioula Digital · <a href="/">criouladigital.com</a> · <a href="/precos.html">Preços</a></div></footer>
+<script>
+const R=110.265,$=id=>document.getElementById(id);
+function f(x,c){return c==='EUR'?x.toLocaleString('pt-PT',{style:'currency',currency:'EUR',maximumFractionDigits:0}):Math.round(x).toLocaleString('pt-PT')+' CVE'}
+function calc(){const c=$('m').value,v=Math.max(0,+$('v').value||0),o=c==='EUR'?'CVE':'EUR',k=c==='EUR'?R:1/R;
+const iti=v*+$('p').value,ipi=v*+$('t').value;
+$('iti').textContent=f(iti,c);$('iti2').textContent='≈ '+f(iti*k,o);
+$('ipi').textContent=f(ipi,c);$('ipi2').textContent='≈ '+f(ipi*k,o)}
+['v','m','t','p'].forEach(i=>$(i).addEventListener('input',calc));calc();
+</script>
+<style>
+.badge{position:fixed;left:14px;bottom:14px;z-index:30;font-family:Figtree,system-ui,sans-serif}
+.badge>button{display:flex;align-items:center;gap:9px;background:#fff;color:#121212;border:0;border-radius:30px;padding:9px 16px 9px 12px;font:600 15px Figtree,system-ui,sans-serif;box-shadow:0 6px 22px rgba(0,0,0,.22);cursor:pointer;min-height:44px}
+.badge>button svg{width:30px;height:23px;flex:none}
+.badge>button .tx{display:inline-block;max-width:200px;overflow:hidden;white-space:nowrap;transition:max-width .35s,opacity .3s}
+.badge.mini>button{padding:9px 12px;gap:0}
+.badge.mini>button .tx{max-width:0;opacity:0}
+.badge.mini>button:hover{gap:9px;padding:9px 16px 9px 12px}.badge.mini>button:hover .tx{max-width:200px;opacity:1}
+.pop{position:absolute;left:0;bottom:60px;width:280px;background:#0d0e14;color:#f1eee8;border-radius:18px;padding:22px;box-shadow:0 14px 40px rgba(0,0,0,.4);font-size:15px;line-height:1.45;transform-origin:bottom left;animation:popin .35s cubic-bezier(.2,.8,.3,1.2) both}
+@keyframes popin{from{opacity:0;transform:scale(.85) translateY(10px)}}
+.pop[hidden]{display:none}
+.pop .lg{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.pop .lg svg{width:84px;height:63px;filter:drop-shadow(0 0 10px rgba(36,67,255,.7))}
+.pop b{font-weight:800;font-size:22px;letter-spacing:-.02em}
+.pop b i{font-style:normal;color:#7d93ff}
+.pop p{margin:0 0 10px;color:#b9b5ad}
+.pop span{font-weight:600;color:#7d93ff}
+footer{padding-bottom:84px!important}@media print{.badge{display:none}}
+</style>
+<div class="badge" id="badge"><div class="pop" id="pop" hidden><div class="lg"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#7d93ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#f1eee8" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#f1eee8" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#7d93ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><b>estúdio<i>/</i>ponte</b></div><p>Sites, redes sociais e WhatsApp automático para negócios com bom produto.</p><a href="https://estudioponte.pt" target="_blank" rel="noopener" style="display:inline-block;font-weight:600;color:#7d93ff;text-decoration:underline;text-underline-offset:3px;padding:6px 0">estudioponte.pt →</a></div><button id="bt" aria-expanded="false"><svg viewBox="0 0 400 300" aria-hidden="true"><circle cx="318" cy="52" r="18" fill="#ff6a3d"/><path d="M40 160 Q200 -40 360 160" fill="none" stroke="#2443ff" stroke-width="22" stroke-linecap="round"/><path d="M120 103 V160 M200 62 V160 M280 103 V160" stroke="#121212" stroke-width="9" stroke-linecap="round"/><path d="M18 160 H382" stroke="#121212" stroke-width="18" stroke-linecap="round"/><path d="M40 182 Q200 360 360 182" fill="none" stroke="#2443ff" stroke-width="16" stroke-linecap="round" opacity=".38"/></svg><span class="tx"><span style="font-weight:500;opacity:.65">criado por</span> <b style="font-weight:800;letter-spacing:-.02em">estúdio<i style="font-style:normal;color:#2443ff">/</i>ponte</b></span></button></div>
+<script>(function(){var b=document.getElementById("badge"),bt=document.getElementById("bt"),p=document.getElementById("pop");bt.onclick=function(){p.hidden=!p.hidden;bt.setAttribute("aria-expanded",!p.hidden)};var u=function(){b.classList.toggle("mini",scrollY>120&&scrollY<document.body.scrollHeight-innerHeight-200)};addEventListener("scroll",u,{passive:true});u()})();</script><script>window.chatwootSettings={locale:"pt",position:"right",type:"standard",launcherTitle:"Fala connosco"};(function(d,t){var B="https://chat.estudioponte.pt",g=d.createElement(t),s=d.getElementsByTagName(t)[0];g.src=B+"/packs/js/sdk.js";g.async=!0;s.parentNode.insertBefore(g,s);g.onload=function(){window.chatwootSDK.run({websiteToken:"QqVUgxgzcTJHXKcRsQiKCbMX",baseUrl:B})}})(document,"script");</script></body>
+</html>
