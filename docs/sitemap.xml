@@ -4,4 +4,5 @@
 <url><loc>https://criouladigital.com/guia.html</loc><priority>0.8</priority></url>
 <url><loc>https://criouladigital.com/calculadora.html</loc><priority>0.7</priority></url>
 <url><loc>https://criouladigital.com/precos.html</loc><priority>0.7</priority></url>
+<url><loc>https://criouladigital.com/semana.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
 </urlset>
