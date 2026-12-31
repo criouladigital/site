@@ -6,8 +6,8 @@
 <title>Crioula · Cabo Verde vê-se aqui</title>
 <meta name="description" content="Cabo Verde vê-se aqui: comida, música, lojas e notícias da nossa gente, nas ilhas e na diáspora.">
 <meta property="og:title" content="Crioula · Cabo Verde vê-se aqui">
-<meta property="og:description" content="Notícias, cultura e oportunidades de Cabo Verde e da diáspora.">
-<meta property="og:image" content="https://criouladigital.com/img/s1.jpg">
+<meta property="og:description" content="Comida, música, lojas e notícias da nossa gente, nas ilhas e na diáspora.">
+<meta property="og:image" content="https://criouladigital.com/postais/partilha.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,12 +57,14 @@ section[id]{scroll-margin-top:84px}
 @media(max-width:560px){.posts{grid-template-columns:1fr}.post img{aspect-ratio:auto}}
 
 /* secções */
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.pts{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:12px}.pt{display:block;border-radius:8px;overflow:hidden;box-shadow:0 4px 14px rgba(0,20,60,.18);transition:transform .2s}.pt:hover{transform:translateY(-4px)}.pt img{display:block;width:100%;height:auto}
+@media(max-width:1000px){.pts{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .day{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px 14px}
 .day small{display:block;font-weight:800;color:var(--red);letter-spacing:.08em;text-transform:uppercase;font-size:12px}
 .day h3{font-size:21px;margin:6px 0 6px}.day p{margin:0;font-size:14px;color:var(--mut);line-height:1.45}
-@media(max-width:1000px){.days{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:620px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}.day:last-child:nth-child(odd){grid-column:1/-1}}
 
 /* guias */
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
@@ -95,14 +97,14 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pad
 
 <header class="top"><div class="w">
 <a class="logo" href="#topo">CRIOULA<small>Cabo Verde vê-se aqui</small></a>
-<nav><a href="#semana">Esta semana</a><a href="#seccoes">Secções</a><a href="#guias">Guias</a><a href="#anuncia">Anuncia</a><a href="#segue">Segue-nos</a></nav>
+<nav><a href="#postais">Postais</a><a href="#seccoes">O que há</a><a href="#guias">Guias</a><a href="#anuncia">Anuncia</a><a href="#segue">Segue-nos</a></nav>
 </div></header>
 
 <section class="hero" id="topo"><div class="w">
 <div>
 <p class="kick">CABO VERDE VÊ-SE AQUI</p>
 <h1>CRIOULA</h1>
-<p>Notícias, cultura, música, diáspora e oportunidades de Cabo Verde. Todos os dias, nas ilhas e lá fora.</p>
+<p>Comida, música, lojas e notícias da nossa gente, nas ilhas e lá fora.</p>
 <div class="cta"><a class="btn y" href="https://www.facebook.com/criouladigital" target="_blank" rel="noopener">Segue no Facebook</a><a class="btn o" href="https://www.instagram.com/criouladigital.cv" target="_blank" rel="noopener">Segue no Instagram</a><a class="btn o" href="https://whatsapp.com/channel/0029VbEcTUjCHDykG2zPB00Q" target="_blank" rel="noopener">Canal no WhatsApp</a><a class="btn o" href="/postal">O postal da tua ilha</a></div>
 <span class="date" id="hoje"></span>
 </div>
@@ -113,32 +115,34 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pad
 </svg>
 </div></section>
 
-<section class="sec" id="semana"><div class="w">
-<span class="tag t-r">Esta semana</span>
-<h2>A semana na Crioula</h2>
-<p class="lead">De 21 a 27 de dezembro no Facebook e no Instagram. Comenta, partilha com a família e diz-nos de onde nos lês.</p>
-<div class="posts">
-<figure class="post"><img src="/img/s1.jpg" width="720" height="900" loading="lazy" alt="A Crioula Digital é agora o jornal da nossa gente"><figcaption><b>A Crioula Digital é agora o jornal da nossa gente</b>Segunda, 21 de dezembro</figcaption></figure>
-<figure class="post"><img src="/img/s2.jpg" width="720" height="900" loading="lazy" alt="Cabo Verde sobe 9 lugares e entra no desenvolvimento humano alto"><figcaption><b>Cabo Verde sobe 9 lugares no desenvolvimento humano</b>Terça, 22 de dezembro · Fonte: PNUD</figcaption></figure>
-<figure class="post"><img src="/img/s3.jpg" width="720" height="900" loading="lazy" alt="72 mil eleitores cabo-verdianos vivem lá fora"><figcaption><b>72 mil eleitores cabo-verdianos vivem lá fora</b>Quarta, 23 de dezembro · Fonte: CNE</figcaption></figure>
-<figure class="post"><img src="/img/s4.jpg" width="720" height="900" loading="lazy" alt="Bon Natal da Crioula Digital"><figcaption><b>Bon Natal!</b>Quinta, 24 de dezembro</figcaption></figure>
-<figure class="post"><img src="/img/s5.jpg" width="720" height="900" loading="lazy" alt="2026, o ano dos Tubarões Azuis"><figcaption><b>2026, o ano dos Tubarões Azuis</b>Sábado, 26 de dezembro</figcaption></figure>
-<figure class="post"><img src="/img/s6.jpg" width="720" height="900" loading="lazy" alt="De que ilha és tu?"><figcaption><b>De que ilha és tu?</b>Domingo, 27 de dezembro</figcaption></figure>
+<section class="sec" id="postais"><div class="w">
+<span class="tag t-r">Para guardar</span>
+<h2>O postal da tua ilha</h2>
+<p class="lead">Desenhámos as ilhas de Cabo Verde, uma a uma. Escolhe a tua e guarda o postal para sempre. É grátis.</p>
+<div class="pts">
+<a class="pt" href="/postal"><img src="/postais/santo-antao-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Santo Antão"></a>
+<a class="pt" href="/postal"><img src="/postais/sao-vicente-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: São Vicente"></a>
+<a class="pt" href="/postal"><img src="/postais/sao-nicolau-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: São Nicolau"></a>
+<a class="pt" href="/postal"><img src="/postais/sal-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Sal"></a>
+<a class="pt" href="/postal"><img src="/postais/boa-vista-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Boa Vista"></a>
+<a class="pt" href="/postal"><img src="/postais/maio-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Maio"></a>
+<a class="pt" href="/postal"><img src="/postais/santiago-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Santiago"></a>
+<a class="pt" href="/postal"><img src="/postais/fogo-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Fogo"></a>
+<a class="pt" href="/postal"><img src="/postais/brava-p.webp" width="420" height="525" loading="lazy" alt="Postal da ilha: Brava"></a>
 </div>
+<p style="margin:28px 0 0"><a class="btn b" href="/postal">Escolher o meu postal</a></p>
 </div></section>
 
 <section class="sec alt" id="seccoes"><div class="w">
-<span class="tag t-y">Todos os dias</span>
-<h2>As nossas secções</h2>
-<p class="lead">Um encontro marcado por dia da semana.</p>
+<span class="tag t-y">Na página</span>
+<h2>O que vais encontrar</h2>
+<p class="lead">Feito para quem vive nas ilhas e para quem vive lá fora.</p>
 <div class="days">
-<div class="day"><small>Segunda</small><h3>Notícia da semana</h3><p>O essencial numa imagem, sempre com fonte.</p></div>
-<div class="day"><small>Terça</small><h3>Quiz</h3><p>Sabes mesmo de Cabo Verde? Testa-te.</p></div>
-<div class="day"><small>Quarta</small><h3>Diáspora</h3><p>A nossa gente espalhada pelo mundo.</p></div>
-<div class="day"><small>Quinta</small><h3>Morna &amp; Funaná</h3><p>Música, artistas e memórias.</p></div>
-<div class="day"><small>Sexta</small><h3>Sondagem</h3><p>Cachupa rica ou guisada? Tu decides.</p></div>
-<div class="day"><small>Sábado</small><h3>Oportunidades</h3><p>Emprego, bolsas, concursos e eventos.</p></div>
-<div class="day"><small>Domingo</small><h3>Comunidade</h3><p>As tuas fotos, a tua ilha, a tua voz.</p></div>
+<div class="day"><h3>As ilhas</h3><p>De que ilha és? Todas contam, e todas têm vez.</p></div>
+<div class="day"><h3>Comida</h3><p>Onde se come bem, dito por quem lá vai.</p></div>
+<div class="day"><h3>Música</h3><p>As músicas que não podem faltar.</p></div>
+<div class="day"><h3>Lá em casa</h3><p>A família, as frases e as histórias de sempre.</p></div>
+<div class="day"><h3>Negócios</h3><p>Lojas, restaurantes e ofícios das ilhas.</p></div>
 </div>
 </div></section>
 
@@ -159,7 +163,7 @@ footer .w{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;pad
 <h2>Anuncia na Crioula</h2>
 <p class="lead">O teu negócio diante da comunidade cabo-verdiana, nas ilhas e na diáspora. Começamos pela Ilha do Sal.</p>
 <ul class="pk">
-<li><b>Post patrocinado</b>Um post sobre o teu negócio, feito por nós no estilo do jornal.</li>
+<li><b>Post patrocinado</b>Um post sobre o teu negócio, feito por nós no estilo da CRIOULA.</li>
 <li><b>Destaque da semana</b>Post e stories durante 7 dias.</li>
 <li><b>Sorteio</b>"Ganha…" com o teu produto. A melhor forma de pôr toda a gente a falar de ti.</li>
 <li><b>Parceiro do mês</b>O teu nome numa secção fixa durante um mês.</li>
